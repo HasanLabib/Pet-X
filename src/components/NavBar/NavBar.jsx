@@ -1,10 +1,10 @@
 import React, { use } from "react";
 import { Link, NavLink } from "react-router";
-import { AuthContext } from "../Provider/AuthContext";
+import { AuthContext } from "../../Provider/AuthContext";
 
 const NavBar = () => {
   const { user } = use(AuthContext);
-  console.log(user)
+  console.log(user);
   const link = (
     <>
       <li>
@@ -96,7 +96,9 @@ const NavBar = () => {
                 </div>
               </>
             ) : (
-              <button className="btn bg-[#1a1e21] rounded-2xl px-9"><NavLink className=" text-white">Login</NavLink></button>
+              <button className="btn bg-[#1a1e21] rounded-2xl px-9">
+                <NavLink className=" text-white">Login</NavLink>
+              </button>
             )}
           </div>
         </div>
