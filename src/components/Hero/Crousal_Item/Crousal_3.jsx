@@ -7,7 +7,7 @@ const Crousal_3 = () => {
         <h1 className="font-extrabold text-[#06042f] text-2xl md:text-4xl lg:text-6xl my-5">
           Your trusted{" "}
           <span className="font-light text-[#FD7E14]">service provider</span>{" "}
-          for you furry friend
+          for your furry friend
         </h1>
         <p className="text-start text-xs text-[#131923a2]">
           Our dedicated team understands the unique bond you share with your

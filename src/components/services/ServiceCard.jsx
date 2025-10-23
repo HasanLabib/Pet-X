@@ -1,5 +1,5 @@
 import React from "react";
-import useServiceHook from "../../Hooks/useServiceHook";
+
 
 const ServiceCard = ({ service }) => {
   const { serviceName, rating, price, image, description } = service;

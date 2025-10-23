@@ -1,10 +1,28 @@
-import React, { use } from "react";
+import React, { use, useContext, useEffect, useState } from "react";
 import { Link, NavLink } from "react-router";
 import { AuthContext } from "../../Provider/AuthContext";
 
 const NavBar = () => {
-  const { user } = use(AuthContext);
-  console.log(user);
+  const { user, signOutUser } = use(AuthContext);
+  const [photo, setPhoto] = useState("");
+  useEffect(() => {
+    const fetchPhoto = () => {
+      if (user) {
+        const { photoURL } = user;
+        setPhoto(photoURL);
+      }
+    };
+    fetchPhoto();
+  }, [user]);
+
+  const handleSignOut = async () => {
+    try {
+      const result = await signOutUser();
+      console.log(result);
+    } catch (error) {
+      console.log(error);
+    }
+  };
   const link = (
     <>
       <li>
@@ -66,16 +84,17 @@ const NavBar = () => {
           <div className="navbar-end">
             {user ? (
               <>
-                <div className="dropdown dropdown-end">
+                <div className="dropdown dropdown-end cursor-pointer	z-50">
                   <div
                     tabIndex={0}
                     role="button"
-                    className="btn btn-ghost btn-circle avatar"
+                    className="btn btn-ghost btn-circle avatar "
                   >
                     <div className="w-10 rounded-full">
                       <img
                         alt="Tailwind CSS Navbar component"
-                        src="https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp"
+                        src={photo}
+                        title={user?.displayName}
                       />
                     </div>
                   </div>
@@ -84,20 +103,26 @@ const NavBar = () => {
                     className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow"
                   >
                     <li>
-                      <NavLink className="justify-between">
+                      <button className="btn">{user.displayName}</button>
+                    </li>
+                    <li>
+                      <NavLink to={`/profile`} className="btn">
                         Profile
-                        <span className="badge">New</span>
                       </NavLink>
                     </li>
                     <li>
-                      <NavLink className="btn">Logout</NavLink>
+                      <NavLink onClick={handleSignOut} className="btn">
+                        Logout
+                      </NavLink>
                     </li>
                   </ul>
                 </div>
               </>
             ) : (
               <button className="btn bg-[#1a1e21] rounded-2xl px-9">
-                <NavLink className=" text-white">Login</NavLink>
+                <NavLink to={`/login`} className=" text-white">
+                  Login
+                </NavLink>
               </button>
             )}
           </div>
