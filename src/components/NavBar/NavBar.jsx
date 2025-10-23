@@ -73,7 +73,7 @@ const NavBar = () => {
               </ul>
             </div>
             <NavLink to={`/`} className="btn btn-ghost text-xl">
-              <img src="./logo.svg" />
+              <img src="../logo.svg" />
             </NavLink>
           </div>
           <div className="navbar-center hidden lg:flex">
