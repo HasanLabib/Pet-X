@@ -45,18 +45,43 @@ const SignUp = () => {
       displayName: name,
       photoURL: photoUrl,
     };
-    createUser(email, password).then((result) => {
-      console.log(result.user);
-      const user = result.user;
-      updateUser(userData)
-        .then((res) => {
-          setUser({ ...user, displayName: name, photoURL: photoUrl });
-          console.log(res);
-          navigate("/");
-          form.current.reset();
-        })
-        .catch((error) => console.log(error));
-    });
+    createUser(email, password)
+      .then((result) => {
+        console.log(result.user);
+        const user = result.user;
+        updateUser(userData)
+          .then((res) => {
+            setUser({ ...user, displayName: name, photoURL: photoUrl });
+            toast.success("SignUP Successful");
+            console.log(res);
+            navigate("/");
+            form.current.reset();
+          })
+          .catch((error) => toast.error(error.message));
+      })
+      .catch((e) => {
+        if (e.code === "auth/email-already-in-use") {
+          toast.error("User already exists in the database.");
+        } else if (e.code === "auth/weak-password") {
+          toast.error("At least 6 ta digit password required");
+        } else if (e.code === "auth/invalid-email") {
+          toast.error("Invalid email format. Please check your email.");
+        } else if (e.code === "auth/user-not-found") {
+          toast.error("User not found. Please sign up first.");
+        } else if (e.code === "auth/wrong-password") {
+          toast.error("Wrong password. Please try again.");
+        } else if (e.code === "auth/user-disabled") {
+          toast.error("This user account has been disabled.");
+        } else if (e.code === "auth/too-many-requests") {
+          toast.error("Too many attempts. Please try again later.");
+        } else if (e.code === "auth/operation-not-allowed") {
+          toast.error("Operation not allowed. Please contact support.");
+        } else if (e.code === "auth/network-request-failed") {
+          toast.error("Network error. Please check your connection.");
+        } else {
+          toast.error(e.message || "An unexpected error occurred.");
+        }
+      });
   };
   const handleGoogleSignin = async () => {
     try {

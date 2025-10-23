@@ -1,6 +1,5 @@
 import React from "react";
 
-
 const ServiceCard = ({ service }) => {
   const { serviceName, rating, price, image, description } = service;
   return (
@@ -11,10 +10,10 @@ const ServiceCard = ({ service }) => {
             <img src={image} alt="Shoes" className="rounded-full" />
           </figure>
           <div className="card-body flex-3/4">
-            <h2 className="card-title   text-[#6d370c]">
-              {serviceName}
+            <div className="flex flex-col md:flex-row gap-3 md:gap-6">
+              <h2 className="card-title   text-[#6d370c]">{serviceName}</h2>
               <div className="badge badge-secondary">NEW</div>
-            </h2>
+            </div>
             <p className="text-[#02021aa9]">{description}</p>
             <div className="card-actions justify-between">
               <div className="badge badge-outline">

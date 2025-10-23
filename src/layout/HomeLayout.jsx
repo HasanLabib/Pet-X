@@ -2,7 +2,8 @@ import React, { useEffect } from "react";
 import NavBar from "../components/NavBar/NavBar";
 import { Outlet, useLocation } from "react-router";
 import Aos from "aos";
-import { AnimatePresence,motion} from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import Footer from "../components/Footer/Footer";
 
 const HomeLayout = () => {
   const location = useLocation();
@@ -15,7 +16,7 @@ const HomeLayout = () => {
     });
   }, []);
   return (
-    <div>
+    <div className="flex flex-col min-h-screen">
       <section className="nav-section">
         <header>
           <nav>
@@ -23,7 +24,7 @@ const HomeLayout = () => {
           </nav>
         </header>
       </section>
-      <section>
+      <section className=" flex-1">
         <main>
           <AnimatePresence mode="wait">
             <motion.main
@@ -35,11 +36,12 @@ const HomeLayout = () => {
             >
               <Outlet />
             </motion.main>
-            
           </AnimatePresence>
         </main>
       </section>
-      <section></section>
+      <section>
+        <Footer />
+      </section>
     </div>
   );
 };

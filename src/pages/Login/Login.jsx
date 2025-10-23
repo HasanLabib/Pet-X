@@ -5,6 +5,7 @@ import { IoEyeOff } from "react-icons/io5";
 import { Link, useLocation, useNavigate } from "react-router";
 import { AuthContext } from "../../Provider/AuthContext";
 import { GoogleAuthProvider } from "firebase/auth";
+import toast from "react-hot-toast";
 
 const Login = () => {
   const { signInWithGoogle, signInUser } = use(AuthContext);
@@ -20,12 +21,14 @@ const Login = () => {
     console.log(email, password);
     signInUser(email, password)
       .then((res) => {
+        toast.success("Login Successful");
         console.log(res);
         navigate(`${location.state ? location.state : "/"}`);
         form.current.reset();
       })
       .catch((error) => {
         console.log(error);
+        toast.error(error.message);
       });
   };
 

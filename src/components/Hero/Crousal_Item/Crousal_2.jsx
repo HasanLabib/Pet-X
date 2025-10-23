@@ -15,10 +15,10 @@ const Crousal_2 = () => {
       <section className="flex-1">
         <section className= "flex flex-row gap-5 w-full md:w-[50%] ">
           <img
-            src="./hero_crousal_img_1.jpg"
+            src="../hero_crousal_img_1.jpg"
             className=" rounded-4xl w-[50%] md:w-fit "
           />
-          <img src="./cat_img_2.jpg" className="rounded-4xl w-[50%] md:w-fit" />
+          <img src="../cat_img_2.jpg" className="rounded-4xl w-[50%] md:w-fit" />
         </section>
       </section>
     </div>

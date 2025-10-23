@@ -17,7 +17,7 @@ const Crousal_1 = () => {
         </div>
       </section>
       <section className="img_section flex-1  ">
-        <img src="./crousal_img_2.jpg" className="rounded-4xl" />
+        <img src="../crousal_img_2.jpg" className="rounded-4xl" />
       </section>
     </div>
   );

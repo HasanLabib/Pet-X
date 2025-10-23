@@ -16,7 +16,7 @@ const Crousal_3 = () => {
         </p>
       </section>
       <section className="flex-1">
-        <img src="./crousal3_pet.jpg " className="rounded-4xl w-[90%] "/>
+        <img src="../crousal3_pet.jpg " className="rounded-4xl w-[90%] "/>
       </section>
     </div>
   );
