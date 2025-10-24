@@ -26,13 +26,34 @@ const NavBar = () => {
   const link = (
     <>
       <li>
-        <NavLink to={`/`}>Home</NavLink>
+        <NavLink
+          to={`/`}
+          className={({ isActive }) =>
+            isActive ? "bg-amber-500 text-white" : ""
+          }
+        >
+          Home
+        </NavLink>
       </li>
       <li>
-        <NavLink to={`/services`}>Services</NavLink>
+        <NavLink
+          to={`/services`}
+          className={({ isActive }) =>
+            isActive ? "bg-amber-500 text-white" : ""
+          }
+        >
+          Services
+        </NavLink>
       </li>
       <li>
-        <NavLink to={`/profile`}>My Profile</NavLink>
+        <NavLink
+          to={`/profile`}
+          className={({ isActive }) =>
+            isActive ? "bg-amber-500 text-white" : ""
+          }
+        >
+          My Profile
+        </NavLink>
       </li>
     </>
   );
@@ -119,10 +140,11 @@ const NavBar = () => {
                 </div>
               </>
             ) : (
-              <NavLink to={`/login`} className="btn btn-neutral text-white rounded-2xl px-9">
-                
-                  Login
-                
+              <NavLink
+                to={`/login`}
+                className="btn btn-neutral text-white rounded-2xl px-9"
+              >
+                Login
               </NavLink>
             )}
           </div>

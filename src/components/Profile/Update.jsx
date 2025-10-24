@@ -61,6 +61,8 @@ const Update = () => {
               name="name"
               placeholder="Your name"
               className="input rounded-2xl p-6 w-full"
+              required
+              aria-required
             />
             <div>
               <label className="label">Photo</label>
@@ -69,6 +71,8 @@ const Update = () => {
                 name="photo"
                 placeholder="Your photo URL here"
                 className="input rounded-2xl p-6 w-full"
+                required
+                aria-required
               />
             </div>
             <button className="btn btn-neutral bg-amber-600 mt-4">

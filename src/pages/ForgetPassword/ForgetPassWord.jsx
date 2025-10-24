@@ -62,6 +62,8 @@ const ForgetPassWord = () => {
                 defaultValue={userEmail}
                 onChange={handleChange}
                 placeholder="Email"
+                required
+                aria-required
               />
               <button className="btn btn-neutral rounded-2xl mt-4 px-6">
                 Reset Password

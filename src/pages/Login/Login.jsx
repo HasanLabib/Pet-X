@@ -1,19 +1,20 @@
-import React, { use, useRef, useState } from "react";
+import React, { useContext, useEffect, useRef, useState } from "react";
 import { FaEye } from "react-icons/fa";
 
 import { IoEyeOff } from "react-icons/io5";
 import { Link, useLocation, useNavigate } from "react-router";
-import { AuthContext } from "../../Provider/AuthContext";
-import { GoogleAuthProvider } from "firebase/auth";
+import { AuthContext } from "../../Provider/AuthContext.jsx";
 import toast from "react-hot-toast";
 import { ClimbingBoxLoader } from "react-spinners";
 
 const Login = () => {
-  const { signInWithGoogle, signInUser } = use(AuthContext);
+  const { signInWithGoogle, signInUser, setUser } = useContext(AuthContext);
   const [loading, setLoading] = useState(true);
-  setInterval(() => {
-    setLoading(false);
-  }, 1500);
+  const [googleLoading, setGoogleLoading] = useState(false);
+  useEffect(() => {
+    const timer = setTimeout(() => setLoading(false), 1500);
+    return () => clearTimeout(timer);
+  }, []);
   const [show, setShow] = useState(false);
   const [userEmail, setuserEmail] = useState("");
   const navigate = useNavigate();
@@ -42,15 +43,28 @@ const Login = () => {
       });
   };
 
-  const handleGoogleSignin = async () => {
-    try {
-      const result = signInWithGoogle();
-      result ? navigate("/") : "";
-      const credential = GoogleAuthProvider.credentialFromResult(result);
-      console.log(result, credential);
-    } catch (error) {
-      console.log(error);
-    }
+  const handleGoogleSignin = () => {
+    if (googleLoading) return;
+    setGoogleLoading(true);
+    signInWithGoogle()
+      .then((result) => {
+        const loggedUser = result.user;
+        setUser({
+          displayName: loggedUser.displayName,
+          email: loggedUser.email,
+          photoURL: loggedUser.photoURL,
+        });
+        console.log("Google login success:", result.user);
+        toast.success("Google Sign-in successful!");
+        navigate("/");
+      })
+      .catch((error) => {
+        console.error("Google sign-in error:", error);
+        toast.error(error.message || "Google sign-in failed");
+      })
+      .finally(() => {
+        setGoogleLoading(false);
+      });
   };
 
   return loading ? (
@@ -84,7 +98,7 @@ const Login = () => {
                     type="email"
                     className="input rounded-2xl p-6"
                     name="email"
-                    defaultValue={userEmail}
+                    value={userEmail}
                     onChange={handleChange}
                     placeholder="Email"
                   />
