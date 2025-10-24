@@ -1,0 +1,52 @@
+{
+  "record": [
+    {
+      "expertId": 1,
+      "expertName": "Dr. Emily Carter",
+      "specialization": "Winter Wellness Specialist",
+      "clinicName": "FrostCare Veterinary Clinic",
+      "email": "emily.carter@frostcarevet.com",
+      "experience": "12 years",
+      "rating": 4.9,
+      "availability": "Mon–Fri, 9 AM–5 PM",
+      "description": "Dr. Carter focuses on seasonal wellness and preventive care to keep pets safe from frostbite, joint stiffness, and winter-related flu.",
+      "image": "../vet2.jpg",
+      "category": "General Wellness",
+      "largeDes": "With over a decade in veterinary practice, Dr. Emily Carter specializes in wintertime preventive medicine — from managing cold-weather joint pain to maintaining ideal hydration and immunity. She believes prevention begins at home and teaches owners to spot early signs of seasonal illness. Her gentle, comforting approach helps anxious pets feel secure during checkups."
+    },
+    {
+      "expertId": 2,
+      "expertName": "Dr. Nathan John",
+      "specialization": "Pet Nutrition Expert",
+      "clinicName": "Healthy Paws Veterinary Nutrition",
+      "email": "nathan.john@healthypaws.com",
+      "experience": "10 years",
+      "rating": 4.8,
+      "availability": "Tue–Sat, 10 AM–6 PM",
+      "description": "Dr. John crafts customized nutrition plans that boost pets’ immunity and maintain optimal weight during the cold months.",
+      "image": "../vet1.jpg",
+      "category": "Nutrition & Diet",
+      "largeDes": "Dr. John blends modern veterinary science with holistic nutrition, advising pet owners on high-calorie winter diets, hydration management, and immune system support. His diet plans are evidence-based and species-specific, designed to balance energy intake and prevent seasonal weight gain or lethargy."
+    },
+    {
+      "expertId": 4,
+      "expertName": "Dr. Oliver Brooks",
+      "specialization": "Emergency & Safety Advisor",
+      "clinicName": "Central Veterinary Hospital",
+      "email": "oliver.brooks@centralvet.com",
+      "experience": "15 years",
+      "rating": 5.0,
+      "availability": "Tue–Sat, On-Call",
+      "description": "Dr. Brooks provides critical guidance on cold-weather emergencies, frostbite prevention, and toxin safety such as antifreeze exposure.",
+      "image": "../vet3.jpg",
+      "category": "Emergency & Safety",
+      "largeDes": "Dr. Brooks specializes in emergency medicine and toxicology. During winter, he leads community seminars on pet safety around antifreeze, de-icers, and extreme cold exposure. His calm expertise and swift decision-making have saved countless animals in critical situations."
+    }
+  ],
+  "metadata": {
+    "id": "expert-vet-list-01",
+    "private": false,
+    "createdAt": "2025-10-24T04:15:00.000Z",
+    "name": "expertvetlist-pet-x"
+  }
+}

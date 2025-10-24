@@ -10,11 +10,14 @@ import Login from "../pages/Login/Login";
 import PrivateRouteProvide from "../Provider/PrivateRouteProvider/PrivateRouteProvide";
 import Profile from "../components/Profile/Profile";
 import Update from "../components/Profile/Update";
+import ForgetPassWord from "../pages/ForgetPassword/ForgetPassWord";
+import RouteError from "../Error/RouteErrorPage/RouteError";
 
 export const route = createBrowserRouter([
   {
     path: "/",
     Component: App,
+    errorElement: <RouteError />,
     children: [
       {
         index: true,
@@ -55,6 +58,10 @@ export const route = createBrowserRouter([
             <Update />
           </PrivateRouteProvide>
         ),
+      },
+      {
+        path: "/forgetpassword",
+        Component: ForgetPassWord,
       },
     ],
   },

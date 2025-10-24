@@ -69,51 +69,51 @@ const Footer = () => {
         <nav>
           <h6 className="footer-title">Legal</h6>
           <ul>
-            <li>
+            
               {list.map((item, i) => (
                 <li key={i} className={`mb-2 hover:text-primary`}>
                   <Link to={list_links[i]}>{item}</Link>
                 </li>
               ))}
-            </li>
+            
           </ul>
         </nav>
         <nav>
-          <h3 class="footer-title mb-3">Contact Us</h3>
+          <h3 className="footer-title mb-3">Contact Us</h3>
 
           <a
             href="https://www.google.com/maps?q=9400+S+Normandie+Ave+Los+Angeles,+CA+90044"
             target="_blank"
-            class="flex items-center gap-2 hover:text-primary"
+            className="flex items-center gap-2 hover:text-primary"
           >
             <img
               src="https://cdn.prod.website-files.com/6614055ffed6aec1f0c79429/66141f613264496a8889789a_location-purple-circle-pet-x-webflow-template.svg"
               alt="Location Icon"
-              class="w-8 h-8"
+              className="w-8 h-8"
             />
             <span>9400 S Normandie Ave, Los Angeles (CA)</span>
           </a>
 
           <a
             href="mailto:contact@pet.com"
-            class="flex items-center gap-2 hover:text-primary transition-colors"
+            className="flex items-center gap-2 hover:text-primary transition-colors"
           >
             <img
               src="https://cdn.prod.website-files.com/6614055ffed6aec1f0c79429/66141f6155811eeea42f7731_envelope-yellow-circle-pet-x-webflow-template.svg"
               alt="Email Icon"
-              class="w-8 h-8"
+              className="w-8 h-8"
             />
             <span>contact@pet-x.com</span>
           </a>
 
           <a
             href="tel:+2358349130"
-            class="flex items-center gap-2 hover:text-primary transition-colors"
+            className="flex items-center gap-2 hover:text-primary transition-colors"
           >
             <img
               src="https://cdn.prod.website-files.com/6614055ffed6aec1f0c79429/66141f49d078a83220d4ac04_phone-blue-circle-pet-x-webflow-template.svg"
               alt="Phone Icon"
-              class="w-8 h-8"
+              className="w-8 h-8"
             />
             <span>(235) 834-9130</span>
           </a>

@@ -1,0 +1,59 @@
+{
+  "record": [
+    {
+      "tipId": 1,
+      "title": "Keep Paws Protected",
+      "category": "Health & Safety",
+      "image": "https://cdn.prod.website-files.com/6614055ffed6aec1f0c7945b/66144ad9c490da0661bcf38d_spay-and-neuter-services-icon-pet-x-webflow-template.svg",
+      
+      "shortTip": "Use paw balms or boots to prevent cracking and irritation from salt, snow, and ice.",
+      "detailedTip": "Cold pavements and road salts can cause severe dryness and cracks on paw pads. Apply a pet-safe wax before walks and wipe paws thoroughly afterward. If your dog dislikes booties, gradually introduce them with short sessions and positive rewards."
+    },
+    {
+      "tipId": 2,
+      "title": "Maintain a Balanced Winter Diet",
+      "category": "Nutrition",
+      "image": "https://cdn.prod.website-files.com/6614055ffed6aec1f0c7945b/66144a7afcb75621715cd1e3_nutrition-counseling-icon-pet-x-webflow-template.svg",
+      "shortTip": "Adjust your pet’s calorie intake to match reduced activity levels during colder months.",
+      "detailedTip": "While pets may burn extra calories to stay warm, many also move less during winter. Consult your vet to adjust portion sizes and add nutrient-dense ingredients to support immunity, such as omega-3s and antioxidants. Avoid overfeeding, as winter weight gain is common."
+    },
+    {
+      "tipId": 3,
+      "title": "Limit Outdoor Time",
+      "category": "Safety",
+      "image": "https://cdn.prod.website-files.com/6614055ffed6aec1f0c7945b/66144806d8387c82a47c130d_exotic-animal-care-icon-pet-x-webflow-template.svg",
+      "shortTip": "Keep walks short during extreme cold and watch for signs of discomfort like shivering or lifting paws.",
+      "detailedTip": "Even thick-coated breeds can suffer in freezing temperatures. Short, frequent walks are safer than long ones. Always dry your pet’s coat afterward and ensure they have a warm resting area free of drafts."
+    },
+    {
+      "tipId": 4,
+      "title": "Hydrate and Humidify",
+      "category": "Wellness",
+      "image": "https://cdn.prod.website-files.com/6614055ffed6aec1f0c7945b/66144b9f213674d28e538f6f_wellness-care-icon-pet-x-webflow-template.svg",
+      "shortTip": "Keep water bowls filled and consider a humidifier to prevent dry skin and dehydration.",
+      "detailedTip": "Winter air is dry indoors and out. Pets can dehydrate even in cold weather, so fresh water is essential. Using a humidifier helps maintain skin and coat health, especially for pets prone to flakiness or nose dryness."
+    },
+    {
+      "tipId": 5,
+      "title": "Watch Out for Hidden Toxins",
+      "category": "Safety",
+      "image": "https://cdn.prod.website-files.com/6614055ffed6aec1f0c7945b/6614498d9d0b4c34522d14c6_parasite-prevention-icon-pet-x-webflow-template.svg",
+      "shortTip": "Antifreeze and de-icing salts are dangerous — store safely and clean paws after walks.",
+      "detailedTip": "Ethylene glycol (antifreeze) has a sweet taste that attracts pets but is extremely toxic. Even a few drops can be fatal. Use pet-safe de-icers and wash paws to remove residue. Keep chemicals tightly sealed and stored high off the ground."
+    },
+    {
+      "tipId": 6,
+      "title": "Provide a Warm Resting Spot",
+      "category": "Comfort",
+      "image": "../public/bedding.png",
+      "shortTip": "Place your pet’s bed away from cold floors and drafts — use fleece or heated mats if needed.",
+      "detailedTip": "Older pets and small breeds lose body heat quickly. Elevate beds with soft, insulated materials and avoid placing them near windows or doors. For senior pets, orthopedic or heated beds can reduce joint stiffness and promote restful sleep."
+    }
+  ],
+  "metadata": {
+    "id": "winter-care-tips-01",
+    "private": false,
+    "createdAt": "2025-10-24T04:25:00.000Z",
+    "name": "wintercaretips-pet-x"
+  }
+}

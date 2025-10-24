@@ -7,12 +7,17 @@ import { FaEye } from "react-icons/fa";
 import { IoEyeOff } from "react-icons/io5";
 import { Link, useNavigate } from "react-router";
 import { AuthContext } from "../../Provider/AuthContext";
+import { ClimbingBoxLoader } from "react-spinners";
 const SignUp = () => {
   const [show, setShow] = useState(false);
   const { signInWithGoogle, createUser, updateUser, setUser } =
     useContext(AuthContext);
   const form = useRef(null);
   const navigate = useNavigate();
+  const [loadingSpin, setLoadingSpin] = useState(true);
+  setInterval(() => {
+    setLoadingSpin(false);
+  }, 2000);
   const handleSignup = (e) => {
     e.preventDefault();
     const name = e.target.name.value;
@@ -60,26 +65,36 @@ const SignUp = () => {
           .catch((error) => toast.error(error.message));
       })
       .catch((e) => {
-        if (e.code === "auth/email-already-in-use") {
-          toast.error("User already exists in the database.");
-        } else if (e.code === "auth/weak-password") {
-          toast.error("At least 6 ta digit password required");
-        } else if (e.code === "auth/invalid-email") {
-          toast.error("Invalid email format. Please check your email.");
-        } else if (e.code === "auth/user-not-found") {
-          toast.error("User not found. Please sign up first.");
-        } else if (e.code === "auth/wrong-password") {
-          toast.error("Wrong password. Please try again.");
-        } else if (e.code === "auth/user-disabled") {
-          toast.error("This user account has been disabled.");
-        } else if (e.code === "auth/too-many-requests") {
-          toast.error("Too many attempts. Please try again later.");
-        } else if (e.code === "auth/operation-not-allowed") {
-          toast.error("Operation not allowed. Please contact support.");
-        } else if (e.code === "auth/network-request-failed") {
-          toast.error("Network error. Please check your connection.");
-        } else {
-          toast.error(e.message || "An unexpected error occurred.");
+        switch (e.code) {
+          case "auth/email-already-in-use":
+            toast.error("User already exists in the database.");
+            break;
+          case "auth/weak-password":
+            toast.error("At least 6 ta digit password required");
+            break;
+          case "auth/invalid-email":
+            toast.error("Invalid email format. Please check your email.");
+            break;
+          case "auth/user-not-found":
+            toast.error("User not found. Please sign up first.");
+            break;
+          case "auth/wrong-password":
+            toast.error("Wrong password. Please try again.");
+            break;
+          case "auth/user-disabled":
+            toast.error("This user account has been disabled.");
+            break;
+          case "auth/too-many-requests":
+            toast.error("Too many attempts. Please try again later.");
+            break;
+          case "auth/operation-not-allowed":
+            toast.error("Operation not allowed. Please contact support.");
+            break;
+          case "auth/network-request-failed":
+            toast.error("Network error. Please check your connection.");
+            break;
+          default:
+            toast.error(e.message || "An unexpected error occurred.");
         }
       });
   };
@@ -97,7 +112,11 @@ const SignUp = () => {
     e.preventDefault();
     form.current.reset();
   };
-  return (
+  return loadingSpin ? (
+    <div className="h-[97vh] flex items-center justify-center">
+      <ClimbingBoxLoader color="#e74c3c" />
+    </div>
+  ) : (
     <>
       <div className=" mx-auto flex md:flex-row flex-col-reverse justify-evenly items-center gap-4">
         <section className="flex-1 bg-[#FB9D25] text-center max-w-[100vh] h-screen py-5 place-content-center-safe place-items-center-safe space-y-6">

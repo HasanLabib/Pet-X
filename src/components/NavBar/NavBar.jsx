@@ -65,9 +65,9 @@ const NavBar = () => {
               </div>
               <ul
                 tabIndex="-1"
-                className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow"
+                className="menu menu-sm dropdown-content  bg-base-100 rounded-box z-50 mt-3 w-52 p-2 shadow"
               >
-                <div className=" menu bg-base-200 rounded-box w-full">
+                <div className=" menu bg-base-200  rounded-box w-full ">
                   {link}
                 </div>
               </ul>
@@ -119,11 +119,11 @@ const NavBar = () => {
                 </div>
               </>
             ) : (
-              <button className="btn bg-[#1a1e21] rounded-2xl px-9">
-                <NavLink to={`/login`} className=" text-white">
+              <NavLink to={`/login`} className="btn btn-neutral text-white rounded-2xl px-9">
+                
                   Login
-                </NavLink>
-              </button>
+                
+              </NavLink>
             )}
           </div>
         </div>

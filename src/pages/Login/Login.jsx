@@ -6,13 +6,23 @@ import { Link, useLocation, useNavigate } from "react-router";
 import { AuthContext } from "../../Provider/AuthContext";
 import { GoogleAuthProvider } from "firebase/auth";
 import toast from "react-hot-toast";
+import { ClimbingBoxLoader } from "react-spinners";
 
 const Login = () => {
   const { signInWithGoogle, signInUser } = use(AuthContext);
+  const [loading, setLoading] = useState(true);
+  setInterval(() => {
+    setLoading(false);
+  }, 1500);
   const [show, setShow] = useState(false);
+  const [userEmail, setuserEmail] = useState("");
   const navigate = useNavigate();
   const location = useLocation();
   const form = useRef(null);
+  const handleChange = (e) => {
+    console.log(e.target.value);
+    setuserEmail(e.target.value);
+  };
   const handleLogin = (e) => {
     e.preventDefault();
     console.log(e.target);
@@ -42,16 +52,20 @@ const Login = () => {
       console.log(error);
     }
   };
-  return (
+
+  return loading ? (
+    <div className="h-[97vh] flex items-center justify-center">
+      <ClimbingBoxLoader color="#e74c3c" />
+    </div>
+  ) : (
     <>
       <div className="w-11/12 mx-auto flex md:flex-row flex-col-reverse justify-evenly items-center gap-4">
         <section className="flex-1 text-center max-w-[100vh] h-screen py-5 place-content-center-safe place-items-center-safe space-y-6">
           <h1 className="text-3xl md:text-6xl font-black text-[rgb(26, 30, 33)]">
-            Welcome aboard my friend
+            Welcome Back
           </h1>
           <p className="text-[0.9rem] text-[rgb(50, 52, 55)]">
-            Join our community and unlock exclusive features. Your journey
-            begins here!
+            Login to enjoy exclusive features.
           </p>
           <img src="./login_img.jpg" className="w-[70%] rounded-full" />
         </section>
@@ -70,6 +84,8 @@ const Login = () => {
                     type="email"
                     className="input rounded-2xl p-6"
                     name="email"
+                    defaultValue={userEmail}
+                    onChange={handleChange}
                     placeholder="Email"
                   />
 
@@ -89,7 +105,13 @@ const Login = () => {
                     </span>
                   </div>
                   <div>
-                    <Link className="link link-hover">Forgot password?</Link>
+                    <Link
+                      to={"/forgetpassword"}
+                      state={userEmail}
+                      className="link link-hover"
+                    >
+                      Forgot password?
+                    </Link>
                   </div>
                   <button className="btn btn-neutral rounded-2xl mt-4 px-6">
                     Login

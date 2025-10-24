@@ -2,6 +2,8 @@ import React, { useEffect, useRef, useState } from "react";
 import { useParams } from "react-router";
 import useServiceHook from "../../Hooks/useServiceHook";
 import toast from "react-hot-toast";
+import { ClimbingBoxLoader } from "react-spinners";
+import ServiceError from "../../Error/ServiceErrorPage/ServiceError";
 const list1 = (
   <>
     <ul class="list-disc list-inside">
@@ -114,6 +116,11 @@ const ServiceDetails = () => {
   //console.log(service)
   const [loading, setLoading] = useState(true);
   const [serviceDetails, setServiceDetails] = useState(null);
+  const [loadingSpin, setLoadingSpin] = useState(true);
+
+  setInterval(() => {
+    setLoadingSpin(false);
+  }, 2000);
   useEffect(() => {
     const fetchService = () => {
       try {
@@ -151,160 +158,170 @@ const ServiceDetails = () => {
     form.current.reset();
   };
 
-  return (
+  return loadingSpin ? (
+    <div className="h-[97vh] flex items-center justify-center">
+      <ClimbingBoxLoader color="#e74c3c" />
+    </div>
+  ) : (
     <>
-      {!loading && serviceDetails && (
-        <>
-          <div className="flex bg-[rgb(129, 125, 125)] flex-col md:flex-row gap-8 mt-10 justify-center items-center-safe md:justify-start w-11/12 mx-auto">
-            <figure className="flex-1">
-              <img
-                src={serviceDetails.image}
-                alt=""
-                className=" object-contain"
-              />
-            </figure>
-            <div className="flex-1 space-y-5">
-              <h1 className="text-2xl md:text-4xl font-bold">
-                {serviceDetails.serviceName}
-              </h1>
-              <p className="text-[14px] ">
-                Category: {serviceDetails.category}
-              </p>
-              <p className="text-[14px] md:text-lg">
-                {serviceDetails.description}
-              </p>
-              <div>
-                <span className="font-semibold text-[#627382]">
-                  Service Provider:{" "}
-                </span>{" "}
-                <span className="bg-gradient-to-br from-[#e38c2e] to-[#f2d862] bg-clip-text text-transparent font-semibold">
-                  {serviceDetails.providerName}
-                </span>
-              </div>
-              <div>
-                <span className="font-semibold text-[#627382]">Email: </span>{" "}
-                <span className="bg-gradient-to-br from-[#e38c2e] to-[#f2d862] bg-clip-text text-transparent font-semibold">
-                  {serviceDetails.providerEmail}
-                </span>
-              </div>
-              <hr className="my-4 border-t border-gray-300" />
-              <section className="flex flex-wrap gap-3">
-                <div className="btn bg-[#d9d4d2] rounded-3xl">
-                  <p>Slots Available: </p>{" "}
-                  <p>{serviceDetails.slotsAvailable}</p>
-                </div>
-                <div className="btn bg-[#d9d4d2] rounded-3xl">
-                  <img src="../icon-ratings.png" className="w-[13%]" />
-                  <p>Rating: </p>
-
-                  <p>{serviceDetails.rating}</p>
-                </div>
-                <div className="btn bg-[#d9d4d2] rounded-3xl">
-                  <img src="https://cdn.prod.website-files.com/611a94f7245a41cb2c0ce4d2/611afd91b62c25936eac2f2b_icon-1-service-veterinary-x-template.svg"></img>
-                  <p>Price: {serviceDetails.price}</p>
-                </div>
-              </section>
-            </div>
-          </div>
-          <div className="w-11/12 mx-auto flex justify-evenly">
-            <h2 className="text-2xl md:text-5xl font-extrabold ">
-              {" "}
-              About this service
-            </h2>
-            <h2 className="text-2xl md:text-5xl font-extrabold max-sm:hidden">
-              Book your appointment
-            </h2>
-          </div>
-
-          <hr className="my-4 border-t border-gray-300" />
-          <section className="w-11/12 mx-auto flex md:flex-row flex-col gap-6">
-            <div className="flex-1 text-justify space-y-5">
-              <p>{serviceDetails.largeDes}</p>
-              <h2 className="text-2xl md:text-5xl font-extrabold">
-                {" "}
-                Best Features
-              </h2>
-              <hr className="my-4 border-t border-gray-300" />
-              <>{listDes[id - 1]}</>
-            </div>
-            <div className="flex-1 space-y-7">
-              <div className="flex flex-col-reverse md:flex-col space-y-3.5 gap-3.5  place-items-center-safe">
-                {" "}
-                <form
-                  onSubmit={handleBooking}
-                  ref={form}
-                  className="space-y-4 w-full bg-[#fff6c8] "
-                >
-                  <fieldset className="fieldset  rounded-box w-full border p-7">
-                    <label className="label">Name</label>
-                    <input
-                      type="text"
-                      className="input rounded-2xl p-6 w-full"
-                      placeholder="Your name"
-                      name="name"
-                      required
-                      aria-required
-                    />
-
-                    <label className="label">Email</label>
-                    <input
-                      type="email"
-                      className="input rounded-2xl p-6 w-full"
-                      name="email"
-                      placeholder="Email"
-                      required
-                      aria-required
-                    />
-                    <label className="label">
-                      <span className="label-text">Select a Service</span>
-                    </label>
-
-                    <select
-                      className="select select-bordered w-full rounded-2xl"
-                      name="serviceName"
-                      value={selectedService}
-                      onChange={handleChange}
-                      required
-                      aria-required
-                    >
-                      <option value="" disabled>
-                        Choose a service
-                      </option>
-                      <option value="Deluxe Winter Paw & Pad Treatment">
-                        Deluxe Winter Paw & Pad Treatment
-                      </option>
-                      <option value="Heated Luxury Boarding (Cozy Suite)">
-                        Heated Luxury Boarding (Cozy Suite)
-                      </option>
-                      <option value="Cold-Weather Coat Consultation & Fitting">
-                        Cold-Weather Coat Consultation & Fitting
-                      </option>
-                      <option value="Deep Moisturizing Winter Groom Package">
-                        Deep Moisturizing Winter Groom Package
-                      </option>
-                      <option value="Antifreeze & De-Icer Safety Seminar">
-                        Antifreeze & De-Icer Safety Seminar
-                      </option>
-                      <option value="Indoor Winter Enrichment Daycare Pass">
-                        Indoor Winter Enrichment Daycare Pass
-                      </option>
-                    </select>
-                    <button className="btn btn-neutral rounded-2xl mt-4 px-6">
-                      Book Now
-                    </button>
-                  </fieldset>
-                </form>
+      {!loading && !loadingSpin ? (
+        !serviceDetails ? (
+          <ServiceError />
+        ) : (
+          <>
+            <div className="flex bg-[rgb(129, 125, 125)] flex-col md:flex-row gap-8 mt-10 justify-center items-center-safe md:justify-start w-11/12 mx-auto">
+              <figure className="flex-1">
                 <img
-                  src="../service_details_img.png"
-                  className="rounded-2xl w-[70%] "
+                  src={serviceDetails.image}
+                  alt=""
+                  className=" object-contain"
                 />
-                <h2 className="text-2xl md:text-5xl font-extrabold max-sm:inline-block hidden">
-                  Book your appointment
-                </h2>
+              </figure>
+              <div className="flex-1 space-y-5">
+                <h1 className="text-2xl md:text-4xl font-bold">
+                  {serviceDetails.serviceName}
+                </h1>
+                <p className="text-[14px] ">
+                  Category: {serviceDetails.category}
+                </p>
+                <p className="text-[14px] md:text-lg">
+                  {serviceDetails.description}
+                </p>
+                <div>
+                  <span className="font-semibold text-[#627382]">
+                    Service Provider:{" "}
+                  </span>{" "}
+                  <span className="bg-gradient-to-br from-[#e38c2e] to-[#f2d862] bg-clip-text text-transparent font-semibold">
+                    {serviceDetails.providerName}
+                  </span>
+                </div>
+                <div>
+                  <span className="font-semibold text-[#627382]">Email: </span>{" "}
+                  <span className="bg-gradient-to-br from-[#e38c2e] to-[#f2d862] bg-clip-text text-transparent font-semibold">
+                    {serviceDetails.providerEmail}
+                  </span>
+                </div>
+                <hr className="my-4 border-t border-gray-300" />
+                <section className="flex flex-wrap gap-3">
+                  <div className="btn bg-[#d9d4d2] rounded-3xl">
+                    <p>Slots Available: </p>{" "}
+                    <p>{serviceDetails.slotsAvailable}</p>
+                  </div>
+                  <div className="btn bg-[#d9d4d2] rounded-3xl">
+                    <img src="../icon-ratings.png" className="w-[13%]" />
+                    <p>Rating: </p>
+
+                    <p>{serviceDetails.rating}</p>
+                  </div>
+                  <div className="btn bg-[#d9d4d2] rounded-3xl">
+                    <img src="https://cdn.prod.website-files.com/611a94f7245a41cb2c0ce4d2/611afd91b62c25936eac2f2b_icon-1-service-veterinary-x-template.svg"></img>
+                    <p>Price: {serviceDetails.price}</p>
+                  </div>
+                </section>
               </div>
             </div>
-          </section>
-        </>
+            <div className="w-11/12 mx-auto flex justify-evenly">
+              <h2 className="text-2xl md:text-5xl font-extrabold ">
+                {" "}
+                About this service
+              </h2>
+              <h2 className="text-2xl md:text-5xl font-extrabold max-sm:hidden">
+                Book your appointment
+              </h2>
+            </div>
+
+            <hr className="my-4 border-t border-gray-300" />
+            <section className="w-11/12 mx-auto flex md:flex-row flex-col gap-6">
+              <div className="flex-1 text-justify space-y-5">
+                <p>{serviceDetails.largeDes}</p>
+                <h2 className="text-2xl md:text-5xl font-extrabold">
+                  {" "}
+                  Best Features
+                </h2>
+                <hr className="my-4 border-t border-gray-300" />
+                <>{listDes[id - 1]}</>
+              </div>
+              <div className="flex-1 space-y-7">
+                <div className="flex flex-col-reverse md:flex-col space-y-3.5 gap-3.5  place-items-center-safe">
+                  {" "}
+                  <form
+                    onSubmit={handleBooking}
+                    ref={form}
+                    className="space-y-4 w-full bg-[#fff6c8] "
+                  >
+                    <fieldset className="fieldset  rounded-box w-full border p-7">
+                      <label className="label">Name</label>
+                      <input
+                        type="text"
+                        className="input rounded-2xl p-6 w-full"
+                        placeholder="Your name"
+                        name="name"
+                        required
+                        aria-required
+                      />
+
+                      <label className="label">Email</label>
+                      <input
+                        type="email"
+                        className="input rounded-2xl p-6 w-full"
+                        name="email"
+                        placeholder="Email"
+                        required
+                        aria-required
+                      />
+                      <label className="label">
+                        <span className="label-text">Select a Service</span>
+                      </label>
+
+                      <select
+                        className="select select-bordered w-full rounded-2xl"
+                        name="serviceName"
+                        value={selectedService}
+                        onChange={handleChange}
+                        required
+                        aria-required
+                      >
+                        <option value="" disabled>
+                          Choose a service
+                        </option>
+                        <option value="Deluxe Winter Paw & Pad Treatment">
+                          Deluxe Winter Paw & Pad Treatment
+                        </option>
+                        <option value="Heated Luxury Boarding (Cozy Suite)">
+                          Heated Luxury Boarding (Cozy Suite)
+                        </option>
+                        <option value="Cold-Weather Coat Consultation & Fitting">
+                          Cold-Weather Coat Consultation & Fitting
+                        </option>
+                        <option value="Deep Moisturizing Winter Groom Package">
+                          Deep Moisturizing Winter Groom Package
+                        </option>
+                        <option value="Antifreeze & De-Icer Safety Seminar">
+                          Antifreeze & De-Icer Safety Seminar
+                        </option>
+                        <option value="Indoor Winter Enrichment Daycare Pass">
+                          Indoor Winter Enrichment Daycare Pass
+                        </option>
+                      </select>
+                      <button className="btn btn-neutral rounded-2xl mt-4 px-6">
+                        Book Now
+                      </button>
+                    </fieldset>
+                  </form>
+                  <img
+                    src="../service_details_img.png"
+                    className="rounded-2xl w-[70%] "
+                  />
+                  <h2 className="text-2xl md:text-5xl font-extrabold max-sm:inline-block hidden">
+                    Book your appointment
+                  </h2>
+                </div>
+              </div>
+            </section>
+          </>
+        )
+      ) : (
+        " "
       )}
     </>
   );
