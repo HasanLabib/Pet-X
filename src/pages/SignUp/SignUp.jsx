@@ -1,5 +1,5 @@
 import { GoogleAuthProvider } from "firebase/auth";
-import React, { useContext, useEffect, useRef, useState } from "react";
+import React, { useContext, useRef, useState } from "react";
 import toast from "react-hot-toast";
 
 import { FaEye } from "react-icons/fa";
@@ -119,8 +119,8 @@ const SignUp = () => {
   ) : (
     <>
       <div className=" mx-auto flex md:flex-row flex-col-reverse justify-evenly items-center gap-4">
-        <section className="flex-1 bg-[#FB9D25] text-center max-w-[100vh] h-screen py-5 place-content-center-safe place-items-center-safe space-y-6">
-          <img src="./SignIn_img.jpg" className="w-[70%] rounded-4xl" />
+        <section className="flex-1 bg-[#FFECC0] text-center max-w-[100vh] h-screen py-5 place-content-center-safe place-items-center-safe space-y-6">
+          <img src="../SignIn_img.jpg" className="w-[70%] rounded-4xl" />
           <h1 className="text-3xl md:text-6xl font-black text-shadow-orange-900">
             Welcome aboard my friend
           </h1>

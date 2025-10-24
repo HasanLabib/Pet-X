@@ -214,7 +214,7 @@ const ServiceDetails = () => {
                     <p>{serviceDetails.rating}</p>
                   </div>
                   <div className="btn bg-[#d9d4d2] rounded-3xl">
-                    <img src="https://cdn.prod.website-files.com/611a94f7245a41cb2c0ce4d2/611afd91b62c25936eac2f2b_icon-1-service-veterinary-x-template.svg"></img>
+                    <img src="https://cdn.prod.website-files.com/611a94f7245a41cb2c0ce4d2/611afd91b62c25936eac2f2b_icon-1-service-veterinary-x-template.svg " />
                     <p>Price: {serviceDetails.price}</p>
                   </div>
                 </section>

@@ -7,12 +7,12 @@ import { getAuth } from "firebase/auth";
 
 // Your web app's Firebase configuration
 const firebaseConfig = {
-  apiKey: "AIzaSyD-G4IDzljGv939G5MIgrA_JSaxK5W_4tM",
-  authDomain: "warmpaws-assignment-9.firebaseapp.com",
-  projectId: "warmpaws-assignment-9",
-  storageBucket: "warmpaws-assignment-9.firebasestorage.app",
-  messagingSenderId: "304592060213",
-  appId: "1:304592060213:web:afcd1e52823c7a56e8d67c",
+  apiKey: import.meta.env.VITE_apiKey,
+  authDomain: import.meta.env.VITE_authDomain,
+  projectId: import.meta.env.VITE_projectId,
+  storageBucket: import.meta.env.VITE_storageBucket,
+  messagingSenderId: import.meta.env.VITE_messagingSenderId,
+  appId: import.meta.env.VITE_appId,
 };
 
 // Initialize Firebase

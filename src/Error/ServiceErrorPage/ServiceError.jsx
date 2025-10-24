@@ -4,7 +4,7 @@ import ServiceErrorTemplate from "./ServiceErrorTemplate";
 const ServiceError = () => {
   let navigate = useNavigate();
   return (
-    <div className="flex-grow flex flex-col items-center justify-center">
+    <div className="grow flex flex-col items-center justify-center">
       <ServiceErrorTemplate />
       <button
         onClick={() => navigate(-1)}

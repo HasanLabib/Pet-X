@@ -67,7 +67,7 @@ const Login = () => {
           <p className="text-[0.9rem] text-[rgb(50, 52, 55)]">
             Login to enjoy exclusive features.
           </p>
-          <img src="./login_img.jpg" className="w-[70%] rounded-full" />
+          <img src="../login_img.jpg" className="w-[70%] rounded-full" />
         </section>
         <section className="flex-1 py-5 place-items-center-safe">
           <div className="card w-full max-w-sm shrink-0 shadow-2xl bg-[#fff6c851]">

@@ -9,7 +9,7 @@ const RouteError = () => {
   return (
     <div className="flex flex-col min-h-screen">
       <NavBar />
-      <div className="flex-grow flex flex-col items-center justify-center">
+      <div className="grow flex flex-col items-center justify-center">
         <img src="../error-404.png" alt="404 Error" className="w-[40%]" />
         <h1 className="text-5xl font-bold mt-4 text-center">
           Oops, page not found!
