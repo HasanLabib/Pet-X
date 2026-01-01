@@ -1,35 +1,168 @@
-# React + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-Currently, two official plugins are available:
+### 🐾 Pet-X – Pet Care in Winter
+📌 Description
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Pet-X  is a modern, winter-focused pet care single-page application (SPA) designed to help pet owners keep their furry companions warm, safe, and healthy during the cold season. The platform offers curated winter pet care services, expert advice, and secure booking features within a clean and responsive interface.
 
-## React Compiler
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+### 🌐 Live Project
 
-Note: This will impact Vite dev & build performances.
+### 🔗 Live URL:
+https://b12-a9-pet-x-hasanlabib.netlify.app
 
-## Expanding the ESLint configuration
+### 🖼️ Project Screenshot
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
-# Project Name: Pet-X
 
-# Purpose:
-Providing Happiness at winter time to our little furry friend.
 
-# Live URL: https://b12-a9-pet-x-hasanlabib.netlify.app
+### 🎯 Project Purpose
 
-# Feature:
+To create a cozy, user-friendly winter pet care platform where users can:
 
-1. Modern UI
+Explore winter pet services
 
-2. Integratted platform for pet service provider
+View service details securely
 
-3. Offering appointment with world-class vet
+Book services after authentication
 
-# npm packages: 
-react,react router,react-spinners,react-hot-toast,swiperjs,framer motion,AOS package,react-icons etc
+Learn winter care tips from experts
+
+Providing happiness in the wintertime to our little furry friend is the motto.
+
+### 🚀 Key Features
+## 🌟 Core Functionality
+
+Fully responsive SPA (Mobile, Tablet, Desktop)
+
+Firebase authentication (Email/Password & Google Login)
+
+Protected routes with redirect-after-login
+
+Secure Firebase environment variables
+
+Route reload-safe deployment (Netlify)
+
+## 🏠 Home Page
+
+Winter-themed hero slider using Swiper
+
+Popular winter pet care services (JSON-based)
+
+Extra sections:
+
+Winter Care Tips for Pets
+
+Meet Our Expert Vets
+
+Additional winter-focused informational section
+
+## 🐕 Services
+
+Dynamic service cards displaying:
+
+Image
+
+Service name
+
+Rating
+
+Price
+
+Protected Service Details Page
+
+Booking form with success toast notification
+
+## 🔐 Authentication
+
+Login & Signup with validation
+
+Google Social Login
+
+Password visibility toggle (eye icon)
+
+Forgot Password with email prefill
+
+Redirect to Gmail after password reset
+
+## 👤 My Profile
+
+Display user name, email, and photo
+
+Update profile functionality using updateProfile()
+
+## 🔔 UX Enhancements
+
+Toast notifications for success & errors
+
+Smooth animations using AOS & Framer Motion
+
+Minimalist and modern UI design
+
+### 🧰 Technologies Used Frontend
+
+--React
+
+--React Router DOM
+
+--Tailwind CSS
+
+--DaisyUI
+
+### Backend & Auth
+
+Firebase Authentication
+
+Firebase Hosting (config-ready)
+
+Animations & UI Libraries
+
+Swiper.js
+
+AOS (Animate On Scroll)
+
+Framer Motion
+
+React Icons
+
+## 📦 NPM Dependencies
+
+- react
+
+- react-router-dom
+
+- firebase
+
+- react-hot-toast
+
+- swiper
+
+- aos
+
+- framer-motion
+
+- react-icons
+
+- react-spinners
+
+## ⚙️ Environment Variables
+
+Firebase keys are securely stored using environment variables:
+
+VITE_API_KEY=your_api_key
+VITE_AUTH_DOMAIN=your_auth_domain
+VITE_PROJECT_ID=your_project_id
+VITE_STORAGE_BUCKET=your_storage_bucket
+VITE_MESSAGING_SENDER_ID=your_sender_id
+VITE_APP_ID=your_app_id
+
+# Step 1: Clone the Repository
+git clone https://github.com/your-username/warm-paws.git
+
+# Step 2: Navigate to Project Directory
+cd warm-paws
+
+# Step 3: Install Dependencies
+npm install
+
+# Step 4: Start Development Server
+npm run dev
